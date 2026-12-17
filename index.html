@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eagle Motors | Drive the Future.</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --eagle-burgundy: #650016;
+      --eagle-red: #F0444F;
+      --eagle-white: #FFFFFF;
+      --eagle-black: #171717;
+      --eagle-silver: #AEB4BA;
+      --eagle-border: rgba(255,255,255,.1);
+    }
+    body { background: var(--eagle-black); color: var(--eagle-white); font-family: "Segoe UI", Inter, system-ui, sans-serif; }
+    h1, h2, h3, .wordmark { font-family: "Montserrat", "Segoe UI", sans-serif; letter-spacing: .04em; }
+    .wordmark { font-weight: 800; letter-spacing: .25em; }
+    .btn-eagle { background: var(--eagle-red); color: #fff; border: 0; font-weight: 600; border-radius: 8px; padding: .75rem 1.5rem; }
+    .btn-eagle:hover { background: #d93a44; color: #fff; }
+    .btn-outline-eagle { border: 1px solid var(--eagle-silver); color: #fff; border-radius: 8px; padding: .75rem 1.5rem; font-weight: 500; }
+    .btn-outline-eagle:hover { background: #fff; color: var(--eagle-black); }
+    .nav-link-eagle { color: #e6e6e6; position: relative; }
+    .nav-link-eagle.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; background: var(--eagle-red); border-radius: 2px; }
+    .nav-link-eagle:hover { color: #fff; }
+    .hero { position: relative; min-height: 620px; overflow: hidden; background: linear-gradient(120deg, var(--eagle-black) 30%, var(--eagle-burgundy) 100%); }
+    .hero-car-img { position: absolute; right: 0; bottom: 0; width: 56%; max-width: 760px; height: auto; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); pointer-events: none; }
+    .eyebrow { letter-spacing: .35em; font-size: .75rem; color: var(--eagle-silver); text-transform: uppercase; }
+    .hero h1 { font-weight: 800; font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.05; }
+    .trust-row { color: #ddd; font-size: .85rem; }
+    .trust-row i { font-size: 1.5rem; display: block; color: var(--eagle-silver); }
+    .section-title { font-weight: 700; font-size: 1.6rem; }
+    .section-title::before { content: ""; display: inline-block; width: 26px; height: 4px; background: var(--eagle-red); margin-right: 12px; vertical-align: middle; }
+    .division-card { background: #1f1f1f; border: 1px solid var(--eagle-border); border-radius: 14px; padding: 1.75rem; height: 100%; transition: border-color .2s; }
+    .division-card:hover { border-color: var(--eagle-red); }
+    .division-card i { font-size: 1.8rem; color: var(--eagle-red); }
+    .division-card h3 { font-size: 1.1rem; margin-top: .75rem; }
+    .model-tag { font-size: .75rem; color: var(--eagle-silver); letter-spacing: .15em; text-transform: uppercase; }
+    .value-card { border-top: 3px solid var(--eagle-burgundy); background: #1f1f1f; border-radius: 10px; padding: 1.5rem; height: 100%; }
+    .gallery-img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; border: 1px solid var(--eagle-border); }
+    .burgundy-band { background: var(--eagle-burgundy); }
+    .footer-feat i { font-size: 1.8rem; color: var(--eagle-silver); }
+    .footer-feat small { color: #d4d4d4; }
+    .disclaimer { font-size: .8rem; color: #9a9a9a; }
+    @media (max-width: 991px) { .hero-car-img { width: 100%; opacity: .3; } }
+
+    /* ---------- Animations ---------- */
+    @keyframes heroUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes carIn { from { opacity: 0; transform: translateX(90px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+    @keyframes pulseRed { 0% { box-shadow: 0 0 0 0 rgba(240,68,79,.55); } 70% { box-shadow: 0 0 0 14px rgba(240,68,79,0); } 100% { box-shadow: 0 0 0 0 rgba(240,68,79,0); } }
+
+    /* Hero entrance */
+    .hero .eyebrow, .hero h1, .hero .lead-text, .hero .hero-actions, .hero .trust-row { animation: heroUp .9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero h1 { animation-delay: .15s; }
+    .hero .lead-text { animation-delay: .3s; }
+    .hero .hero-actions { animation-delay: .45s; }
+    .hero .trust-row { animation-delay: .6s; }
+    .hero-car-img { animation: carIn 1.2s cubic-bezier(.2,.7,.2,1) both, float 6s ease-in-out 1.2s infinite; }
+    .btn-eagle { animation: pulseRed 2.4s ease-out 1.2s infinite; transition: translate .2s, background .2s; }
+    .btn-eagle:hover { translate: 0 -2px; }
+    .btn-outline-eagle { transition: background .2s, color .2s, translate .2s; }
+    .btn-outline-eagle:hover { translate: 0 -2px; }
+
+    /* Nav underline slides in on hover */
+    .nav-link-eagle::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 3px; width: 0; background: var(--eagle-red); border-radius: 2px; transition: width .3s ease; }
+    .nav-link-eagle:hover::after { width: 100%; }
+    .nav-link-eagle.active::after { width: 100%; }
+
+    /* Scroll reveal (only when JS is running) */
+    .js-anim .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js-anim .reveal.in { opacity: 1; transform: none; }
+
+    /* Hover lift on cards */
+    .division-card, .value-card, .gallery-img { transition: translate .3s ease, box-shadow .3s ease, border-color .2s ease, opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .division-card:hover, .value-card:hover, .gallery-img:hover { translate: 0 -6px; box-shadow: 0 14px 32px rgba(0,0,0,.45); }
+    .division-card i { transition: transform .3s ease; display: inline-block; }
+    .division-card:hover i { transform: scale(1.15) rotate(-6deg); }
+
+    /* Trust icons bob gently */
+    .trust-row i { animation: float 4s ease-in-out infinite; }
+    .trust-row > div:nth-child(2) i { animation-delay: .5s; }
+    .trust-row > div:nth-child(3) i { animation-delay: 1s; }
+
+    /* Slogan band text fades in */
+    .slogan-line { display: inline-block; }
+
+    /* ---------- Richer motion ---------- */
+    .hero { background-size: 200% 200%; animation: heroShift 14s ease-in-out infinite; }
+    @keyframes heroShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; animation: orbFloat 12s ease-in-out infinite; }
+    .orb-1 { width: 420px; height: 420px; background: var(--eagle-red); top: -140px; left: -120px; opacity: .2; }
+    .orb-2 { width: 520px; height: 520px; background: #b0243a; bottom: -200px; right: 18%; opacity: .25; animation-delay: -6s; }
+    @keyframes orbFloat { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: 50px -35px; scale: 1.12; } }
+
+    /* Headline: letter-by-letter rise */
+    .hero h1 { animation: none; }
+    .hero h1 .accent { color: var(--eagle-red); }
+    .char { display: inline-block; white-space: pre; opacity: 0; transform: translateY(60px) rotate(6deg); transform-origin: 0 100%;
+      animation: charIn .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 45ms + .25s); }
+    @keyframes charIn { to { opacity: 1; transform: none; } }
+
+    /* Button shine sweep */
+    .btn-eagle { position: relative; overflow: hidden; }
+    .btn-eagle::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); transition: left .7s ease; }
+    .btn-eagle:hover::after { left: 130%; }
+
+    /* Scrolling slogan band */
+    .marquee { background: var(--eagle-red); overflow: hidden; padding: .95rem 0; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+    .marquee-set { display: flex; gap: 2.5rem; padding-right: 2.5rem; white-space: nowrap; font-family: "Montserrat", "Segoe UI", sans-serif;
+      font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: .9rem; color: #fff; }
+    .marquee-set span::after { content: "✦"; margin-left: 2.5rem; opacity: .65; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Cursor spotlight on division cards */
+    .division-card { position: relative; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(240,68,79,.18), transparent 45%), #1f1f1f; }
+
+    /* Section title bar draws in when revealed */
+    .section-title::before { transform: scaleX(0); transform-origin: left center; transition: transform .9s .35s cubic-bezier(.2,.7,.2,1); }
+    .section-title.in::before { transform: scaleX(1); }
+
+    /* Burgundy band shimmer */
+    .burgundy-band { background-image: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.09) 50%, transparent 60%), linear-gradient(var(--eagle-burgundy), var(--eagle-burgundy));
+      background-size: 250% 100%, 100% 100%; background-repeat: no-repeat; animation: bandShine 9s ease-in-out infinite; }
+    @keyframes bandShine { 0% { background-position: 100% 0, 0 0; } 100% { background-position: -100% 0, 0 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .char { opacity: 1; transform: none; }
+      .marquee-track { animation: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js-anim .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top py-3" style="background:#0f0f0f;">
+  <div class="container-xxl">
+    <a class="navbar-brand wordmark text-white" href="#">EAGLE MOTORS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-lg-4">
+        <li class="nav-item"><a class="nav-link nav-link-eagle active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-eagle" href="#lineup">Vehicles</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-eagle" href="#design">Design</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-eagle" href="#safety">Engineering</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-eagle" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-eagle" href="#roadmap">Roadmap</a></li>
+      </ul>
+      <a href="#" class="btn btn-outline-light rounded-pill px-4">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <span class="orb orb-1" aria-hidden="true"></span>
+  <span class="orb orb-2" aria-hidden="true"></span>
+  <img src="img/home.png" alt="Burgundy Eagle concept SUV, front three-quarter view" class="hero-car-img">
+  <div class="container-xxl position-relative py-5 mt-lg-4">
+    <p class="eyebrow mb-3">Accessible Premium Automotive</p>
+    <h1 class="text-white mb-3">Drive<br><span class="accent">the Future.</span></h1>
+    <p class="lead-text text-white-50 fs-5 mb-4" style="max-width: 480px;">Strength, freedom, innovation and confidence on every road. One brand across SUVs, sedans, crossovers and pickups.</p>
+    <div class="hero-actions d-flex flex-wrap gap-3 mb-5">
+      <a href="#lineup" class="btn btn-eagle">Explore the Lineup <i class="bi bi-arrow-right"></i></a>
+      <a href="#" class="btn btn-outline-eagle">Get in Touch</a>
+    </div>
+    <div class="row g-0 trust-row text-center" style="max-width: 560px;">
+      <div class="col-4"><i class="bi bi-lightning-charge"></i>POWER<br><span class="text-white-50">Strength in every journey</span></div>
+      <div class="col-4" style="border-left:1px solid var(--eagle-border)"><i class="bi bi-cpu"></i>INNOVATION<br><span class="text-white-50">Technology for tomorrow</span></div>
+      <div class="col-4" style="border-left:1px solid var(--eagle-border)"><i class="bi bi-compass"></i>FREEDOM<br><span class="text-white-50">Confidence on every road</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- Scrolling slogan band -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-set"><span>Drive the Future.</span><span>Power</span><span>Innovation</span><span>Freedom</span><span>Safety</span><span>Reliability</span><span>Comfort</span></div>
+    <div class="marquee-set"><span>Drive the Future.</span><span>Power</span><span>Innovation</span><span>Freedom</span><span>Safety</span><span>Reliability</span><span>Comfort</span></div>
+  </div>
+</div>
+
+<!-- Vehicle lineup -->
+<section class="container-xxl py-5" id="lineup">
+  <h2 class="section-title mb-2">Vehicle Lineup</h2>
+  <p class="text-white-50 mb-4">One parent brand with four core vehicle divisions. Each has its own purpose and character, and all share the Eagle design language.</p>
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-3">
+      <div class="division-card">
+        <i class="bi bi-truck-front"></i>
+        <div class="model-tag mt-3">Eagle X7 · Concept</div>
+        <h3>Eagle SUV</h3>
+        <p class="text-white-50 mb-0">Adventure and luxury. Mid-size and full-size SUVs for families who need space, comfort and capability.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="division-card">
+        <i class="bi bi-car-front"></i>
+        <div class="model-tag mt-3">Eagle S9 · Concept</div>
+        <h3>Eagle Sedan</h3>
+        <p class="text-white-50 mb-0">Elegance and performance. Compact and executive sedans focused on comfort, aerodynamic styling and refined road manners.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="division-card">
+        <i class="bi bi-building"></i>
+        <div class="model-tag mt-3">Eagle C5 · Concept</div>
+        <h3>Eagle Crossover</h3>
+        <p class="text-white-50 mb-0">Urban and versatile. Compact and mid-size crossovers for everyday city use, with flexible cargo space.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="division-card">
+        <i class="bi bi-tools"></i>
+        <div class="model-tag mt-3">Eagle T8 · Concept</div>
+        <h3>Eagle Pickup</h3>
+        <p class="text-white-50 mb-0">Strength and utility. Single-cab and double-cab pickups for personal, business and work use, with 4x4 options.</p>
+      </div>
+    </div>
+  </div>
+  <p class="disclaimer mt-4 mb-0">Model names are working names only and are subject to trademark, domain and market checks before commercial use. This is a brand concept, not a vehicle for sale.</p>
+</section>
+
+<!-- Design language -->
+<section class="container-xxl pb-5" id="design">
+  <h2 class="section-title mb-4">Shared Design Language</h2>
+  <div class="row g-4 mb-5">
+    <div class="col-md-6 col-lg-3"><div class="value-card"><h3 class="h6">Signature grille</h3><p class="text-white-50 small mb-0">Carrying the approved Eagle emblem across the full range.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="value-card"><h3 class="h6">LED signatures</h3><p class="text-white-50 small mb-0">Distinctive headlight and rear-light designs that tie every model together.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="value-card"><h3 class="h6">Clean body lines</h3><p class="text-white-50 small mb-0">Strong, clean lines with carefully controlled proportions.</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="value-card"><h3 class="h6">Consistent badging</h3><p class="text-white-50 small mb-0">Wheel caps, badges and trim treated the same way on every vehicle.</p></div></div>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4"><img src="img/side.jpg" class="gallery-img" alt="Side profile of the Eagle concept"></div>
+    <div class="col-md-4"><img src="img/rear.jpg" class="gallery-img" alt="Rear three-quarter view of the Eagle concept"></div>
+    <div class="col-md-4"><img src="img/front.jpg" class="gallery-img" alt="Front three-quarter view of the Eagle concept"></div>
+  </div>
+</section>
+
+<!-- Core values -->
+<section class="burgundy-band py-5">
+  <div class="container-xxl">
+    <h2 class="section-title mb-4">Our Core Values</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><h3 class="h6 text-uppercase" style="letter-spacing:.1em">Innovation</h3><p class="text-white-50 small mb-0">Develop useful technology and modern vehicle experiences.</p></div>
+      <div class="col-md-6 col-lg-4"><h3 class="h6 text-uppercase" style="letter-spacing:.1em">Safety</h3><p class="text-white-50 small mb-0">Make occupant and road-user protection a design priority.</p></div>
+      <div class="col-md-6 col-lg-4"><h3 class="h6 text-uppercase" style="letter-spacing:.1em">Reliability</h3><p class="text-white-50 small mb-0">Engineer vehicles for dependable long-term use.</p></div>
+      <div class="col-md-6 col-lg-4"><h3 class="h6 text-uppercase" style="letter-spacing:.1em">Performance</h3><p class="text-white-50 small mb-0">Balance capability, efficiency and driving confidence.</p></div>
+      <div class="col-md-6 col-lg-4"><h3 class="h6 text-uppercase" style="letter-spacing:.1em">Comfort</h3><p class="text-white-50 small mb-0">Create welcoming, practical and ergonomic interiors.</p></div>
+      <div class="col-md-6 col-lg-4"><h3 class="h6 text-uppercase" style="letter-spacing:.1em">Quality</h3><p class="text-white-50 small mb-0">Set measurable standards for materials, assembly and testing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Engineering -->
+<section class="container-xxl py-5" id="safety">
+  <h2 class="section-title mb-2">Engineering &amp; Safety</h2>
+  <p class="text-white-50 mb-4">The feature framework below is proposed. Equipment is confirmed for each model, trim, market and region.</p>
+  <div class="table-responsive">
+    <table class="table table-dark table-borderless align-middle mb-0">
+      <thead><tr style="border-bottom:1px solid var(--eagle-border)"><th>Area</th><th>Potential features</th></tr></thead>
+      <tbody>
+        <tr><td>Active safety</td><td class="text-white-50">ABS, electronic stability control, traction control and electronic brake-force distribution.</td></tr>
+        <tr><td>Occupant protection</td><td class="text-white-50">Airbags, seat-belt systems, child-seat anchors and crashworthy body structure.</td></tr>
+        <tr><td>Driver assistance</td><td class="text-white-50">Available adaptive cruise control, blind-spot monitoring, lane support and collision warning.</td></tr>
+        <tr><td>Parking</td><td class="text-white-50">Rear camera, parking sensors and available 360-degree camera system.</td></tr>
+        <tr><td>Connectivity</td><td class="text-white-50">Infotainment touchscreen, Bluetooth, Apple CarPlay and Android Auto where supported.</td></tr>
+        <tr><td>Powertrain</td><td class="text-white-50">Petrol, hybrid and future battery-electric options, subject to engineering and market strategy.</td></tr>
+        <tr><td>Drivetrain</td><td class="text-white-50">Front-wheel, rear-wheel or all-wheel drive depending on vehicle purpose.</td></tr>
+        <tr><td>Security</td><td class="text-white-50">Immobilizer, smart key and vehicle alarm options.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="disclaimer mt-4">No safety or performance claim is made on this site until it is backed by test evidence and certification.</p>
+</section>
+
+<!-- Customer experience -->
+<section class="container-xxl pb-5" id="experience">
+  <h2 class="section-title mb-4">Ownership Experience</h2>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="value-card"><i class="bi bi-house-door text-white-50 fs-4"></i><h3 class="h6 mt-3">Showroom</h3><p class="text-white-50 small mb-0">Modern glass architecture, burgundy feature walls and clear vehicle displays.</p></div></div>
+    <div class="col-md-4"><div class="value-card"><i class="bi bi-phone text-white-50 fs-4"></i><h3 class="h6 mt-3">Owner app</h3><p class="text-white-50 small mb-0">Owner profile, service reminders, maintenance records and supported vehicle functions.</p></div></div>
+    <div class="col-md-4"><div class="value-card"><i class="bi bi-wrench-adjustable text-white-50 fs-4"></i><h3 class="h6 mt-3">After-sales</h3><p class="text-white-50 small mb-0">Authorized service standards, genuine parts, warranty processes and customer support.</p></div></div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section class="container-xxl pb-5" id="roadmap">
+  <h2 class="section-title mb-4">Development Roadmap</h2>
+  <div class="row g-3">
+    <div class="col-md-6 col-lg-4"><div class="value-card"><span class="model-tag">01</span><h3 class="h6 mt-2">Brand protection</h3><p class="text-white-50 small mb-0">Name availability, trademark strategy, logo ownership and usage rules.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="value-card"><span class="model-tag">02</span><h3 class="h6 mt-2">Product definition</h3><p class="text-white-50 small mb-0">First vehicle category, customer segment, target markets and price position.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="value-card"><span class="model-tag">03</span><h3 class="h6 mt-2">Design development</h3><p class="text-white-50 small mb-0">Exterior and interior concepts, packaging, colour and trim options.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="value-card"><span class="model-tag">04</span><h3 class="h6 mt-2">Engineering feasibility</h3><p class="text-white-50 small mb-0">Manufacturing route, platform, powertrain, suppliers and technical partners.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="value-card"><span class="model-tag">05</span><h3 class="h6 mt-2">Prototype and validation</h3><p class="text-white-50 small mb-0">Durability, safety, performance and regulatory testing.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="value-card"><span class="model-tag">06</span><h3 class="h6 mt-2">Manufacturing readiness</h3><p class="text-white-50 small mb-0">Quality systems, production processes, service support and parts supply.</p></div></div>
+    <div class="col-md-6 col-lg-4"><div class="value-card"><span class="model-tag">07</span><h3 class="h6 mt-2">Launch and ownership</h3><p class="text-white-50 small mb-0">Marketing, dealer arrangements, warranty, maintenance and customer support.</p></div></div>
+  </div>
+</section>
+
+<!-- Slogan band -->
+<section class="burgundy-band py-5 text-center">
+  <div class="container-xxl">
+    <h2 class="display-5 fw-bold mb-3">Drive the Future.</h2>
+    <p class="text-white-50 mb-0">Beyond the Road. &nbsp;|&nbsp; Engineered for Excellence. &nbsp;|&nbsp; Strength in Every Drive. &nbsp;|&nbsp; Built for Your Journey.</p>
+  </div>
+</section>
+
+<!-- Feature strip -->
+<footer class="container-xxl py-5">
+  <div class="row row-cols-2 row-cols-md-4 g-4 text-center text-md-start footer-feat">
+    <div class="col d-flex align-items-center gap-3 justify-content-center justify-content-md-start"><i class="bi bi-people"></i><small>Comfort-<br>focused interiors</small></div>
+    <div class="col d-flex align-items-center gap-3 justify-content-center justify-content-md-start"><i class="bi bi-shield-check"></i><small>Safety-first<br>design priority</small></div>
+    <div class="col d-flex align-items-center gap-3 justify-content-center justify-content-md-start"><i class="bi bi-gear"></i><small>Authorized<br>after-sales service</small></div>
+    <div class="col d-flex align-items-center gap-3 justify-content-center justify-content-md-start"><i class="bi bi-patch-check"></i><small>Genuine parts<br>&amp; warranty</small></div>
+  </div>
+  <p class="disclaimer text-center mt-4 mb-0">Eagle Motors is a proposed brand concept. It does not represent a factory, approved platform or vehicles ready for sale.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll-reveal with staggered delays for items in the same row
+  document.documentElement.classList.add('js-anim');
+
+  const revealTargets = document.querySelectorAll(
+    'section .container-xxl > *, footer .container-xxl > *, section .row > [class*="col-"]'
+  );
+  const counts = new Map();
+  revealTargets.forEach(el => {
+    el.classList.add('reveal');
+    const parent = el.parentElement;
+    const i = counts.get(parent) || 0;
+    el.dataset.delay = i * 120;
+    counts.set(parent, i + 1);
+  });
+
+  const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      setTimeout(() => el.classList.add('in'), Number(el.dataset.delay) || 0);
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.12 });
+
+  revealTargets.forEach(el => io.observe(el));
+
+  // Split the hero headline into letters for the staggered rise
+  function splitChars(node, counter) {
+    [...node.childNodes].forEach(child => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        [...child.textContent].forEach(ch => {
+          const span = document.createElement('span');
+          span.className = 'char';
+          span.style.setProperty('--i', counter.n++);
+          span.textContent = ch === ' ' ? '\u00a0' : ch;
+          frag.appendChild(span);
+        });
+        child.replaceWith(frag);
+      } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+        splitChars(child, counter);
+      }
+    });
+  }
+  const heroTitle = document.querySelector('.hero h1');
+  if (heroTitle) splitChars(heroTitle, { n: 0 });
+
+  // Cursor spotlight on division cards
+  document.querySelectorAll('.division-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+</script>
+</body>
+</html>
